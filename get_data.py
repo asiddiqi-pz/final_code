@@ -132,10 +132,7 @@ def get_LFP(lfp_file, n_channels, init_fs, fs=25):
     n_samples = total_elements // n_channels
 
     # Clip the rows to remove electrodes implanted in mPFC.
-    if n_channels > 256:  # sessions 1 and 2
-        n_keep = 255
-    else:  # sessions 3 and 4
-        n_keep = 255
+    n_keep = n_channels
 
     # Load and decimate the data (takes more memory!)
     # slice_data = np.memmap(lfp_file, dtype='int16', mode='r', shape=(n_samples, n_channels))
@@ -170,10 +167,7 @@ def get_LFP_from_mat(lfp_data, n_channels, init_fs, fs=25):
     n_samples = lfp_data.shape[1]
 
     # Clip the rows to remove electrodes implanted in mPFC.
-    if n_channels > 256:  # sessions 1 and 2
-        n_keep = 255
-    else:  # sessions 3 and 4
-        n_keep = 255
+    n_keep = n_channels
 
     # Process each channel individually and store in the pre-allocated array
     final_length = math.ceil(n_samples / dec)
